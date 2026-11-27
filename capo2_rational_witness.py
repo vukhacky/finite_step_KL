@@ -2,7 +2,7 @@
 """Exact rational certificate for a nonrealizable Riccati KL comparator.
 
 Only Python's standard library is used. All inequalities establishing the
-negative matrix witness and the KL gap use Fraction/integer arithmetic.
+strict negativity of the quadratic form and the KL gap use exact rational arithmetic.
 Decimal values printed at the end are display approximations, not premises.
 
 Parameters: v0=1, v1=0, c=-3/2, delta=1.
@@ -10,8 +10,9 @@ M_c(t)=cosh(sqrt(3)*t/2)^(4/3).
 K_ij=M_c((i+j)/6), 0<=i,j<=3.
 z=(-23/24, 71/24, -3, 1).
 
-For every genuine NEF whose mean-variance curvature lies in [-3/2,0]
-along the unit natural-parameter step and has the stated initial jet,
+For every natural exponential family whose variance function V satisfies
+-3/2 <= V'' <= 0 along the unit natural-parameter step, with initial
+variance 1 and initial derivative 0,
 the main comparison theorem and this certificate imply
     D(1)-D_c(1) > 597/10**9 = 5.97e-7.
 This is a rigorous positive gap, not an optimized gap constant.
